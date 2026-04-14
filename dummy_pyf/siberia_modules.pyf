@@ -1,0 +1,741 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+module siberiaconstants ! in src\siberia-modules.f90
+    real, parameter,optional :: version=8.33
+    logical, optional :: debug=.false.
+    integer, parameter,optional :: ncont=10000
+    integer, parameter,optional :: nooutlets=15000
+    integer, parameter,optional :: maxregions=36
+    integer, parameter,optional :: commandunit=31
+    integer, parameter,optional :: globaltempunit=28
+    integer, parameter,optional :: globaltempunit2=27
+    integer, parameter,optional :: maxflowin=2000
+    real(kind=kind(0.0d0)), parameter,optional :: alpha=0.9
+    real(kind=kind(0.0d0)), parameter,optional :: eps=0.01
+    logical, parameter,optional :: prompt=.true.
+    integer, parameter,optional :: filetypersu=1
+    integer, parameter,optional :: filetypebin=2
+    character(len=255), optional :: defdirectory=''
+    character(len=255), parameter,optional :: defdirectoryfilename='default-directory.txt'
+    integer, parameter,optional,dimension(14) :: dir1=(/-1,0,1,0,0,0,0,0,0,0,-1,-1,1,1/)
+    integer, parameter,optional,dimension(14) :: dir2=(/0,-1,0,1,0,0,0,0,0,0,1,-1,-1,1/)
+    integer, parameter,optional,dimension(14) :: invdir=(/5,7,1,3,0,0,0,0,0,0,4,6,8,2/)
+    integer, parameter,optional,dimension(10) :: nodei=(/1,1,1,0,-1,-1,-1, 0, 1,1/)
+    integer, parameter,optional,dimension(10) :: nodej=(/-1,0,1,1, 1, 0,-1,-1,-1,0/)
+    integer, parameter,optional,dimension(10) :: dir=(/13,3,14,4,11,1,12,2,13,3/)
+    integer, parameter,optional,dimension(10) :: dircomp=(/11,1,12,2,13,3,14,4,11,1/)
+    real(kind=kind(0.0d0)), parameter,optional,dimension(10) :: invlgth=(/0.707107,1.0,0.707107,1.0,0.707107,1.0,0.707107,1.0,0.707107,1.0/)
+    real(kind=kind(0.0d0)), parameter,optional,dimension(10) :: dirlgth=(/1.41421,1.0,1.41421,1.0,1.41421,1.0,1.41421,1.0,1.41421,1.0/)
+end module siberiaconstants
+module siberiatypes ! in src\siberia-modules.f90
+    integer :: localparameters
+    integer :: localparametersarray
+    real :: ptxyi
+    real :: ptxyzi
+    real :: ptxyr
+    real :: ptxyzr
+    real :: ptxyr8
+    real :: ptxyzr8
+    real :: ptxyvaluer
+    real :: ptxyzvaluer
+    real :: ptxyvaluer8
+    real :: ptxyzvaluer8
+    integer, parameter,optional :: maxnofilelist=100
+    integer :: mcparacharactype
+    integer :: mcfilelisttype
+    integer :: mcparacharacarray
+    real :: arrayix
+    real :: arrayixy
+    real :: arrayixyz
+    real :: arrayrx
+    real :: arrayrxy
+    real :: arrayrxyz
+    real :: arrayr8x
+    real :: arrayr8xy
+    real :: arrayr8xyz
+    real :: arraylx
+    real :: arraylxy
+    real :: arraylxyz
+    integer :: listix
+    integer :: listixy
+    integer :: listixyz
+    integer :: listrx
+    integer :: listrxy
+    integer :: listrxyz
+    integer :: listr8x
+    integer :: listr8xy
+    integer :: listr8xyz
+    type localparameters ! in src\siberia-modules.f90:siberiatypes
+        integer :: runtime
+        integer :: statstime
+        integer :: kx
+        integer :: ky
+        integer :: modeic
+        integer :: timeup
+        integer :: modesolver
+        integer :: modedir
+        integer :: modeuplift
+        integer :: moderandom
+        integer :: modeerode
+        integer :: moderunoff
+        integer :: modechannel
+        integer :: modedp
+        integer :: modemc
+        integer :: dirreg
+        integer :: modesoil
+        integer :: idummy18
+        integer :: idummy19
+        integer :: idummy20
+        real(kind=kind(0.0d0)) :: dz
+        real(kind=kind(0.0d0)) :: dzn
+        real(kind=kind(0.0d0)) :: dzhold
+        real(kind=kind(0.0d0)) :: qshold
+        real(kind=kind(0.0d0)) :: factmx
+        real(kind=kind(0.0d0)) :: franmn
+        real(kind=kind(0.0d0)) :: c1
+        real(kind=kind(0.0d0)) :: yfix
+        real(kind=kind(0.0d0)) :: francv
+        real(kind=kind(0.0d0)) :: b3sds
+        real(kind=kind(0.0d0)) :: b3sdl
+        real(kind=kind(0.0d0)) :: tamp
+        real(kind=kind(0.0d0)) :: tperiod
+        real(kind=kind(0.0d0)) :: tphase
+        real(kind=kind(0.0d0)) :: franz
+        real(kind=kind(0.0d0)) :: a1
+        real(kind=kind(0.0d0)) :: m3
+        real(kind=kind(0.0d0)) :: b3
+        real(kind=kind(0.0d0)) :: b1
+        real(kind=kind(0.0d0)) :: m1
+        real(kind=kind(0.0d0)) :: n1
+        real(kind=kind(0.0d0)) :: bulk
+        real(kind=kind(0.0d0)) :: inittimestep
+        real(kind=kind(0.0d0)) :: b5
+        real(kind=kind(0.0d0)) :: n5
+        real(kind=kind(0.0d0)) :: sinit
+        real(kind=kind(0.0d0)) :: m5
+        real(kind=kind(0.0d0)) :: yhold
+        real(kind=kind(0.0d0)) :: notch
+        real(kind=kind(0.0d0)) :: cover
+        real(kind=kind(0.0d0)) :: s0max
+        real(kind=kind(0.0d0)) :: dtime
+        real(kind=kind(0.0d0)) :: otime
+        real(kind=kind(0.0d0)) :: gridxy
+        real(kind=kind(0.0d0)) :: east
+        real(kind=kind(0.0d0)) :: north
+        real(kind=kind(0.0d0)) :: b6
+        real(kind=kind(0.0d0)) :: m6
+        real(kind=kind(0.0d0)) :: b12
+        real(kind=kind(0.0d0)) :: m12
+        real(kind=kind(0.0d0)) :: sdrate
+        real(kind=kind(0.0d0)) :: sdexp1
+        real(kind=kind(0.0d0)) :: sdexp2
+        real(kind=kind(0.0d0)) :: smthreshold
+        real(kind=kind(0.0d0)) :: sdsmwgt
+        real(kind=kind(0.0d0)) :: rdummy46
+        real(kind=kind(0.0d0)) :: rdummy47
+        real(kind=kind(0.0d0)) :: rdummy48
+        real(kind=kind(0.0d0)) :: rdummy49
+        real(kind=kind(0.0d0)) :: rdummy50
+        character(len=1000) :: filefactor
+        character(len=1000) :: filerunoff
+        character(len=1000) :: fileuplift
+        character(len=1000) :: filedirections
+        character(len=1000) :: filemontecarlo
+        character(len=1000) :: filechannels
+        character(len=1000) :: filelayers
+        character(len=1000) :: filedummy8
+        character(len=1000) :: filecontrol
+        character(len=1000) :: fileothers
+    end type localparameters
+    type localparametersarray ! in src\siberia-modules.f90:siberiatypes
+        integer dimension(20) :: intvar
+        real(kind=kind(0.0d0)) dimension(50) :: realvar
+        character(len=1000) dimension(10) :: filenames
+    end type localparametersarray
+    type ptxyi ! in src\siberia-modules.f90:siberiatypes
+        integer :: x
+        integer :: y
+    end type ptxyi
+    type ptxyzi ! in src\siberia-modules.f90:siberiatypes
+        integer :: x
+        integer :: y
+        integer :: z
+    end type ptxyzi
+    type ptxyr ! in src\siberia-modules.f90:siberiatypes
+        real :: x
+        real :: y
+    end type ptxyr
+    type ptxyzr ! in src\siberia-modules.f90:siberiatypes
+        real :: x
+        real :: y
+        real :: z
+    end type ptxyzr
+    type ptxyr8 ! in src\siberia-modules.f90:siberiatypes
+        real(kind=kind(0.0d0)) :: x
+        real(kind=kind(0.0d0)) :: y
+    end type ptxyr8
+    type ptxyzr8 ! in src\siberia-modules.f90:siberiatypes
+        real(kind=kind(0.0d0)) :: x
+        real(kind=kind(0.0d0)) :: y
+        real(kind=kind(0.0d0)) :: z
+    end type ptxyzr8
+    type ptxyvaluer ! in src\siberia-modules.f90:siberiatypes
+        integer :: x
+        integer :: y
+        real :: value
+    end type ptxyvaluer
+    type ptxyzvaluer ! in src\siberia-modules.f90:siberiatypes
+        integer :: x
+        integer :: y
+        integer :: z
+        real :: value
+    end type ptxyzvaluer
+    type ptxyvaluer8 ! in src\siberia-modules.f90:siberiatypes
+        integer :: x
+        integer :: y
+        real(kind=kind(0.0d0)) :: value
+    end type ptxyvaluer8
+    type ptxyzvaluer8 ! in src\siberia-modules.f90:siberiatypes
+        integer :: x
+        integer :: y
+        integer :: z
+        real(kind=kind(0.0d0)) :: value
+    end type ptxyzvaluer8
+    type mcparacharactype ! in src\siberia-modules.f90:siberiatypes
+        real :: min_bn
+        real :: max_bn
+        real :: mean
+        real :: sd
+        integer :: mcdistribution
+    end type mcparacharactype
+    type mcfilelisttype ! in src\siberia-modules.f90:siberiatypes
+        integer :: samplemode
+        integer :: nofiles
+        character(len=1000) dimension(maxnofilelist) :: filelist
+    end type mcfilelisttype
+    type mcparacharacarray ! in src\siberia-modules.f90:siberiatypes
+        type(mcparacharactype) dimension(70) :: parameter
+        type(mcfilelisttype) :: rst2filelist
+    end type mcparacharacarray
+    type arrayix ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        integer, pointer,optional,dimension(:) :: data=>
+        integer, pointer,dimension(:) :: null
+    end type arrayix
+    type arrayixy ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        integer, optional :: lowy=0
+        integer, optional :: highy=0
+        integer, pointer,optional,dimension(:,:) :: data=>
+        integer, pointer,dimension(:,:) :: null
+    end type arrayixy
+    type arrayixyz ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        integer, optional :: lowy=0
+        integer, optional :: highy=0
+        integer, optional :: lowz=0
+        integer, optional :: highz=0
+        integer, pointer,optional,dimension(:,:,:) :: data=>
+        integer, pointer,dimension(:,:,:) :: null
+    end type arrayixyz
+    type arrayrx ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        real, pointer,optional,dimension(:) :: data=>
+        real, pointer,dimension(:) :: null
+    end type arrayrx
+    type arrayrxy ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        integer, optional :: lowy=0
+        integer, optional :: highy=0
+        real, pointer,optional,dimension(:,:) :: data=>
+        real, pointer,dimension(:,:) :: null
+    end type arrayrxy
+    type arrayrxyz ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        integer, optional :: lowy=0
+        integer, optional :: highy=0
+        integer, optional :: lowz=0
+        integer, optional :: highz=0
+        real, pointer,optional,dimension(:,:,:) :: data=>
+        real, pointer,dimension(:,:,:) :: null
+    end type arrayrxyz
+    type arrayr8x ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:) :: data=>
+        real(kind=kind(0.0d0)), pointer,dimension(:) :: null
+    end type arrayr8x
+    type arrayr8xy ! in src\siberia-modules.f90:siberiatypes
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        real(kind=kind(0.0d0)), pointer,dimension(:,:) :: data
+    end type arrayr8xy
+    type arrayr8xyz ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        integer, optional :: lowy=0
+        integer, optional :: highy=0
+        integer, optional :: lowz=0
+        integer, optional :: highz=0
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:,:,:) :: data=>
+        real(kind=kind(0.0d0)), pointer,dimension(:,:,:) :: null
+    end type arrayr8xyz
+    type arraylx ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: lowx=0
+        integer, optional :: highx=0
+        logical, pointer,optional,dimension(:) :: data=>
+        logical, pointer,dimension(:) :: null
+    end type arraylx
+    type arraylxy ! in src\siberia-modules.f90:siberiatypes
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        logical, pointer,dimension(:,:) :: data
+    end type arraylxy
+    type arraylxyz ! in src\siberia-modules.f90:siberiatypes
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: lowz
+        integer :: highz
+        logical, pointer,dimension(:,:,:) :: data
+    end type arraylxyz
+    type listix ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        integer, pointer,optional,dimension(:) :: x=>
+        integer, pointer,dimension(:) :: null
+    end type listix
+    type listixy ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        integer, pointer,optional,dimension(:) :: x=>
+        integer, pointer,dimension(:) :: null
+        integer, pointer,optional,dimension(:) :: y=>
+        integer, pointer,dimension(:) :: null
+    end type listixy
+    type listixyz ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        integer, pointer,optional,dimension(:) :: x=>
+        integer, pointer,dimension(:) :: null
+        integer, pointer,optional,dimension(:) :: y=>
+        integer, pointer,dimension(:) :: null
+        integer, pointer,optional,dimension(:) :: z=>
+        integer, pointer,dimension(:) :: null
+    end type listixyz
+    type listrx ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        real, pointer,optional,dimension(:) :: x=>
+        real, pointer,dimension(:) :: null
+    end type listrx
+    type listrxy ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        real, pointer,optional,dimension(:) :: x=>
+        real, pointer,dimension(:) :: null
+        real, pointer,optional,dimension(:) :: y=>
+        real, pointer,dimension(:) :: null
+    end type listrxy
+    type listrxyz ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        real, pointer,optional,dimension(:) :: x=>
+        real, pointer,dimension(:) :: null
+        real, pointer,optional,dimension(:) :: y=>
+        real, pointer,dimension(:) :: null
+        real, pointer,optional,dimension(:) :: z=>
+        real, pointer,dimension(:) :: null
+    end type listrxyz
+    type listr8x ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:) :: x=>
+        real(kind=kind(0.0d0)), pointer,dimension(:) :: null
+    end type listr8x
+    type listr8xy ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:) :: x=>
+        real(kind=kind(0.0d0)), pointer,dimension(:) :: null
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:) :: y=>
+        real(kind=kind(0.0d0)), pointer,dimension(:) :: null
+    end type listr8xy
+    type listr8xyz ! in src\siberia-modules.f90:siberiatypes
+        integer, optional :: no=0
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:) :: x=>
+        real(kind=kind(0.0d0)), pointer,dimension(:) :: null
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:) :: y=>
+        real(kind=kind(0.0d0)), pointer,dimension(:) :: null
+        real(kind=kind(0.0d0)), pointer,optional,dimension(:) :: z=>
+        real(kind=kind(0.0d0)), pointer,dimension(:) :: null
+    end type listr8xyz
+    interface allocatearray ! in src\siberia-modules.f90:siberiatypes
+    end interface allocatearray
+    interface deallocatearray ! in src\siberia-modules.f90:siberiatypes
+    end interface deallocatearray
+    subroutine allocatearrayix(array,lowx,highx,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayix) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: errorno
+    end subroutine allocatearrayix
+    subroutine allocatearrayixy(array,lowx,highx,lowy,highy,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayixy) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: errorno
+    end subroutine allocatearrayixy
+    subroutine allocatearrayixyz(array,lowx,highx,lowy,highy,lowz,highz,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayixyz) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: lowz
+        integer :: highz
+        integer :: errorno
+    end subroutine allocatearrayixyz
+    subroutine allocatearrayrx(array,lowx,highx,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayrx) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: errorno
+    end subroutine allocatearrayrx
+    subroutine allocatearrayrxy(array,lowx,highx,lowy,highy,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayrxy) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: errorno
+    end subroutine allocatearrayrxy
+    subroutine allocatearrayrxyz(array,lowx,highx,lowy,highy,lowz,highz,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayrxyz) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: lowz
+        integer :: highz
+        integer :: errorno
+    end subroutine allocatearrayrxyz
+    subroutine allocatearrayr8x(array,lowx,highx,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayr8x) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: errorno
+    end subroutine allocatearrayr8x
+    subroutine allocatearrayr8xy(array,lowx,highx,lowy,highy,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayr8xy) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: errorno
+    end subroutine allocatearrayr8xy
+    subroutine allocatearrayr8xyz(array,lowx,highx,lowy,highy,lowz,highz,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayr8xyz) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: lowz
+        integer :: highz
+        integer :: errorno
+    end subroutine allocatearrayr8xyz
+    subroutine allocatearraylx(array,lowx,highx,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arraylx) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: errorno
+    end subroutine allocatearraylx
+    subroutine allocatearraylxy(array,lowx,highx,lowy,highy,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arraylxy) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: errorno
+    end subroutine allocatearraylxy
+    subroutine allocatearraylxyz(array,lowx,highx,lowy,highy,lowz,highz,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arraylxyz) :: array
+        integer :: lowx
+        integer :: highx
+        integer :: lowy
+        integer :: highy
+        integer :: lowz
+        integer :: highz
+        integer :: errorno
+    end subroutine allocatearraylxyz
+    subroutine deallocatearrayix(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayix) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayix
+    subroutine deallocatearrayixy(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayixy) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayixy
+    subroutine deallocatearrayixyz(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayixyz) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayixyz
+    subroutine deallocatearrayrx(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayrx) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayrx
+    subroutine deallocatearrayrxy(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayrxy) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayrxy
+    subroutine deallocatearrayrxyz(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayrxyz) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayrxyz
+    subroutine deallocatearrayr8x(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayr8x) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayr8x
+    subroutine deallocatearrayr8xy(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayr8xy) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayr8xy
+    subroutine deallocatearrayr8xyz(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arrayr8xyz) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearrayr8xyz
+    subroutine deallocatearraylx(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arraylx) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearraylx
+    subroutine deallocatearraylxy(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arraylxy) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearraylxy
+    subroutine deallocatearraylxyz(array,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(arraylxyz) :: array
+        integer, optional :: errorno
+    end subroutine deallocatearraylxyz
+    subroutine allocatelistix(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listix) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistix
+    subroutine allocatelistixy(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listixy) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistixy
+    subroutine allocatelistixyz(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listixyz) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistixyz
+    subroutine allocatelistrx(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listrx) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistrx
+    subroutine allocatelistrxy(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listrxy) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistrxy
+    subroutine allocatelistrxyz(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listrxyz) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistrxyz
+    subroutine allocatelistr8x(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listr8x) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistr8x
+    subroutine allocatelistr8xy(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listr8xy) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistr8xy
+    subroutine allocatelistr8xyz(list,no,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listr8xyz) :: list
+        integer :: no
+        integer :: errorno
+    end subroutine allocatelistr8xyz
+    subroutine deallocatelistix(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listix) :: list
+        integer :: errorno
+    end subroutine deallocatelistix
+    subroutine deallocatelistixy(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listixy) :: list
+        integer :: errorno
+    end subroutine deallocatelistixy
+    subroutine deallocatelistixyz(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listixyz) :: list
+        integer :: errorno
+    end subroutine deallocatelistixyz
+    subroutine deallocatelistrx(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listrx) :: list
+        integer :: errorno
+    end subroutine deallocatelistrx
+    subroutine deallocatelistrxy(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listrxy) :: list
+        integer :: errorno
+    end subroutine deallocatelistrxy
+    subroutine deallocatelistrxyz(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listrxyz) :: list
+        integer :: errorno
+    end subroutine deallocatelistrxyz
+    subroutine deallocatelistr8x(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listr8x) :: list
+        integer :: errorno
+    end subroutine deallocatelistr8x
+    subroutine deallocatelistr8xy(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listr8xy) :: list
+        integer :: errorno
+    end subroutine deallocatelistr8xy
+    subroutine deallocatelistr8xyz(list,errorno) ! in src\siberia-modules.f90:siberiatypes
+        type(listr8xyz) :: list
+        integer :: errorno
+    end subroutine deallocatelistr8xyz
+end module siberiatypes
+module inputoutputstreams ! in src\siberia-modules.f90
+    integer, optional :: inputstream=5
+end module inputoutputstreams
+module modelfile ! in src\siberia-modules.f90
+    integer, parameter,optional :: nocommands=8
+    character(len=20), parameter,optional,dimension(8) :: commands=(/'erosion    ','runoff     ','uplift     ','aggradation','channel    ','erodibility','layer      ','transport  '/)
+    integer, parameter,optional :: model_erosion=1
+    integer, parameter,optional :: model_runoff=2
+    integer, parameter,optional :: model_uplift=3
+    integer, parameter,optional :: model_aggradation=4
+    integer, parameter,optional :: model_channel=5
+    integer, parameter,optional :: model_erodibility=6
+    integer, parameter,optional :: model_layer=7
+    integer, parameter,optional :: model_transport=8
+    integer, parameter,optional :: nooptionsrelabs=5
+    character(len=9), parameter,optional,dimension(5) :: optionsrelabs=(/'relative','absolute','default ','on      ','off     '/)
+    integer, parameter,optional :: model_relative=1
+    integer, parameter,optional :: model_absolute=2
+    integer, parameter,optional :: model_default=3
+    integer, parameter,optional :: model_relabs_on=4
+    integer, parameter,optional :: model_relabs_off=5
+    integer, parameter,optional :: nooptionsonoff=3
+    character(len=8), parameter,optional,dimension(3) :: optionsonoff=(/'on     ','off    ','default'/)
+    integer, parameter,optional :: model_on=1
+    integer, parameter,optional :: model_off=2
+    integer, parameter,optional :: nooptionsyn=2
+    character(len=2), parameter,optional,dimension(2) :: optionsyn=(/'y','n'/)
+    integer, parameter,optional :: model_yes=1
+    integer, parameter,optional :: model_no=2
+end module modelfile
+module parameters ! in src\siberia-modules.f90
+    integer, parameter,optional :: maxnoints=20
+    integer, parameter,optional :: maxnoreals=50
+    integer, parameter,optional :: maxuser=10
+    integer, parameter,optional :: nototal=70
+end module parameters
+module modelparameters ! in src\siberia-modules.f90
+    use parameters
+    integer, optional :: runtime=1000
+    integer, optional :: statstime=100
+    integer, optional :: kx=40
+    integer, optional :: ky=40
+    integer, optional :: modeic=0
+    integer, optional :: timeup=100
+    integer, optional :: modesolver=4
+    integer, optional :: modedir=0
+    integer, optional :: modeuplift=0
+    integer, optional :: moderandom=0
+    integer, optional :: modeerode=0
+    integer, optional :: moderunoff=0
+    integer, optional :: modechannel=0
+    integer, optional :: modedp=0
+    integer, optional :: modemc=0
+    integer, optional :: dirreg=1
+    integer, optional :: modesoil=0
+    integer, optional :: idummy18=0
+    integer, optional :: idummy19=0
+    integer, optional :: idummy20=0
+    real(kind=kind(0.0d0)), optional :: dz=0.0
+    real(kind=kind(0.0d0)), optional :: dzn=1.0
+    real(kind=kind(0.0d0)), optional :: dzhold=0.0
+    real(kind=kind(0.0d0)), optional :: qshold=0.0
+    real(kind=kind(0.0d0)), optional :: factmx=1.0
+    real(kind=kind(0.0d0)), optional :: franmn=1.0
+    real(kind=kind(0.0d0)), optional :: c1=0.0004
+    real(kind=kind(0.0d0)), optional :: yfix=1.0
+    real(kind=kind(0.0d0)), optional :: francv=0.0
+    real(kind=kind(0.0d0)), optional :: b3sds=0.0
+    real(kind=kind(0.0d0)), optional :: b3sdl=0.0
+    real(kind=kind(0.0d0)), optional :: tamp=0.0
+    real(kind=kind(0.0d0)), optional :: tperiod=0.0
+    real(kind=kind(0.0d0)), optional :: tphase=0.0
+    real(kind=kind(0.0d0)), optional :: franz=0.005
+    real(kind=kind(0.0d0)), optional :: a1=1.0
+    real(kind=kind(0.0d0)), optional :: m3=1.0
+    real(kind=kind(0.0d0)), optional :: b3=1.0
+    real(kind=kind(0.0d0)), optional :: b1=0.01
+    real(kind=kind(0.0d0)), optional :: m1=1.8
+    real(kind=kind(0.0d0)), optional :: n1=2.1
+    real(kind=kind(0.0d0)), optional :: bulk=1.0
+    real(kind=kind(0.0d0)), optional :: inittimestep=-0.025
+    real(kind=kind(0.0d0)), optional :: b5=2.5
+    real(kind=kind(0.0d0)), optional :: n5=0.3
+    real(kind=kind(0.0d0)), optional :: sinit=10.0
+    real(kind=kind(0.0d0)), optional :: m5=0.4
+    real(kind=kind(0.0d0)), optional :: yhold=0.1
+    real(kind=kind(0.0d0)), optional :: notch=100.0
+    real(kind=kind(0.0d0)), optional :: cover=1.0
+    real(kind=kind(0.0d0)), optional :: s0max=0.0
+    real(kind=kind(0.0d0)), optional :: dtime=1.0
+    real(kind=kind(0.0d0)), optional :: otime=1.0
+    real(kind=kind(0.0d0)), optional :: gridxy=1.0
+    real(kind=kind(0.0d0)), optional :: east=0.0
+    real(kind=kind(0.0d0)), optional :: north=0.0
+    real(kind=kind(0.0d0)), optional :: b6=0.0
+    real(kind=kind(0.0d0)), optional :: m6=1.0
+    real(kind=kind(0.0d0)), optional :: b12=0.0
+    real(kind=kind(0.0d0)), optional :: m12=1.8
+    real(kind=kind(0.0d0)), optional :: sdrate=1e-05
+    real(kind=kind(0.0d0)), optional :: sdexp1=1.0
+    real(kind=kind(0.0d0)), optional :: sdexp2=1.0
+    real(kind=kind(0.0d0)), optional :: smthreshold=1.0
+    real(kind=kind(0.0d0)), optional :: sdsmwgt=0.0
+    real(kind=kind(0.0d0)), optional :: rdummy46=0
+    real(kind=kind(0.0d0)), optional :: rdummy47=0
+    real(kind=kind(0.0d0)), optional :: rdummy48=0
+    real(kind=kind(0.0d0)), optional :: rdummy49=0
+    real(kind=kind(0.0d0)), optional :: rdummy50=0
+    integer, parameter,optional :: filefactor=1
+    integer, parameter,optional :: filerunoff=2
+    integer, parameter,optional :: fileuplift=3
+    integer, parameter,optional :: filedirections=4
+    integer, parameter,optional :: filemontecarlo=5
+    integer, parameter,optional :: filechannels=6
+    integer, parameter,optional :: filelayers=7
+    integer, parameter,optional :: filenamedummy8=8
+    integer, parameter,optional :: filecontrol=9
+    integer, parameter,optional :: fileothers=10
+    integer dimension(maxnoints) :: intvar
+    real(kind=kind(0.0d0)) dimension(maxnoreals) :: realvar
+    character(len=1000) dimension(maxuser) :: filenameuser
+    integer, private :: i
+    character(len=10), parameter,optional,dimension(nototal),depend(runtime,statstime,modeic,modesolver,modedir,modeuplift,moderandom,modeerode,moderunoff,modedp,dirreg,modesoil,dz,dzn,yfix,francv,b3sds,b3sdl,franz,m3,b3,b1,m1,n1,b5,n5,sinit,m5,yhold,notch,cover,s0max,dtime,otime,gridxy,east,north,b6,m6) :: parametertitles=(/'runtime   ','statstime ','domain_x  ','domain_y  ','modeic    ','timeuplift','modesolver','modedir   ','modeuplift','moderandom','modeerode ','moderunoff','modechanel','modedp    ','modemcarlo','dirreg    ','modesoil  ','          ','          ','          ','dz        ','dzn       ','dzthold   ','qsthold   ','factmax   ','franmin   ','1/at      ','yfix      ','francv    ','b3sds     ','b3sdl     ','upamp     ','upperiod  ','upphase   ','franz     ','          ','m3        ','b3        ','b1        ','m1        ','n1        ','bulkden   ','timestep  ','b5        ','n5        ','sinit     ','m5        ','yhold     ','notch     ','cover     ','s0max     ','dtime     ','otime     ','gridxy    ','east      ','north     ','b6        ','m6        ','b1(2)     ','m1(2)     ','soilrate  ','soilexp1  ','soilexp2  ','smthold   ','soilsmwgt ','          ','          ','          ','          ','          '/)
+    character(len=10), parameter,optional,dimension(maxuser) :: filetitles=(/'erosion   ','runoff    ','uplift    ','directions','montecarlo','channel   ','layers    ','          ','control   ','others    '/)
+end module modelparameters
+module multipliers ! in src\siberia-modules.f90
+    use parameters
+    real(kind=kind(0.0d0)), optional :: multiplierslope=1.0
+    real(kind=kind(0.0d0)), optional :: multiplierarea=1.0
+    real(kind=kind(0.0d0)), optional,dimension(maxnoreals) :: multiplierrealvar=(/maxnoreals*1.0/)
+end module multipliers
+
+! This file was auto-generated with f2py (version:2.3.4).
+! See:
+! https://web.archive.org/web/20140822061353/http://cens.ioc.ee/projects/f2py2e

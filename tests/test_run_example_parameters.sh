@@ -1,5 +1,12 @@
 #! /usr/bin/env bash
 
-siberia < example.cfg
+if [ -f ../build/src/siberia.exe ]; then
+    SIBERIA_EXEC=../build/src/siberia
+else
+    echo "siberia executable not found."
+    exit 1
+fi
+
+$SIBERIA_EXEC < example.cfg
 test -f siberia-0002.output
 exit $?
