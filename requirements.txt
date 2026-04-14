@@ -1,5 +1,8 @@
 # Python requirements for PySIBERIA wrapper
 numpy>=1.19.0
 pandas>=1.0.0
+scipy>=1.5.0
 polars
 pytest
+# Optional: install 'noise' package for Perlin noise support in preprocess.py
+# noise>=1.2.2

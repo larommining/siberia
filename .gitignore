@@ -1,3 +1,6 @@
+#Claude
+.claude/
+
 # Compiled Object files
 *.slo
 *.lo
@@ -99,3 +102,6 @@ coverage.xml
 example_simulation/
 param_sweep/
 custom_config_run/
+
+siberia_run*/
+review/
